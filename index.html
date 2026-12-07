@@ -293,6 +293,62 @@
   .cal-cell.rest { background: #1a1a1a; color: var(--muted2); }
   .cal-cell.today { border: 2px solid var(--accent); }
 
+  
+  /* ── ROUTINE WEIGHTS SUMMARY ── */
+  .routine-weights-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; margin-top: 20px;
+  }
+  .rw-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 20px;
+    letter-spacing: 1.5px; color: var(--accent); margin-bottom: 4px;
+  }
+  .rw-sub {
+    font-size: 12px; color: var(--muted); margin-bottom: 14px;
+  }
+  .rw-day-block {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px;
+  }
+  .rw-day-block:last-child { margin-bottom: 0; }
+  .rw-day-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .rw-day-name {
+    font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;
+  }
+  .rw-jump-btn {
+    background: none; border: 1px solid #333; color: var(--muted);
+    border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 700;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .15s;
+  }
+  .rw-jump-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .rw-ex-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .rw-ex-item {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 7px 10px; font-size: 12px;
+  }
+  .rw-ex-label {
+    color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .rw-ex-label span { color: var(--muted); font-weight: 700; margin-right: 4px; }
+  .rw-kg-box {
+    display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+  }
+  .rw-kg-input {
+    width: 64px; background: var(--bg3); border: 1px solid #333;
+    border-radius: 5px; padding: 4px 6px; color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700;
+    text-align: right; outline: none;
+  }
+  .rw-kg-input:focus { border-color: var(--accent); }
+  .rw-kg-unit { font-size: 11px; color: var(--muted); font-weight: 700; }
+
   /* ── MODAL ── */
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px; }
   .modal-overlay.open { display: flex; }
@@ -381,6 +437,7 @@
     <div id="view-rutina" class="view active">
       <div class="day-tabs" id="day-tabs"></div>
       <div id="day-content"></div>
+      <div id="routine-weights-summary"></div>
     </div>
     <div id="view-reportes" class="view">
       <div class="report-grid" id="report-stats"></div>
@@ -440,7 +497,7 @@ const db = getFirestore(app);
 
 // ── DATA ─────────────────────────────────────────
 const DAYS = [
-  { id:'lunes', label:'Lunes', short:'Lun', muscle:'Pecho (Luciano Fitness)', color:'#FF6B35', icon:'💪', focus:'Rutina Personal Trainer Luciano Fitness', rest:false, walk:false,
+  { id:'lunes', label:'Lunes', short:'Lun', muscle:'Pecho (Luciano Fitness)', color:'#FF6B35', icon:'💪', focus:'Rutina Lunes 07/12 — Personal Trainer Luciano Fitness', rest:false, walk:false,
     exercises:[
       {id:'apertura-inclinado', name:'Apertura con mancuernas en banco inclinado', series:'4', reps:'15',    rest:'60s', tip:'Codos semiflexionados, abrí bien el pecho sin bajar de más', group:'Pecho', ytQuery:'Apertura con mancuernas en banco inclinado'},
       {id:'press-plano',        name:'Pecho plano con mancuernas',                 series:'4', reps:'12',    rest:'60s', tip:'Controlá la bajada y empujá firme sin chocar las mancuernas arriba', group:'Pecho', ytQuery:'Press pecho plano con mancuernas'},
@@ -448,7 +505,7 @@ const DAYS = [
       {id:'press-declinado',    name:'Pecho declinado con mancuernas',             series:'4', reps:'12',    rest:'60s', tip:'Mantené los hombros apoyados en el banco y controlá el recorrido', group:'Pecho', ytQuery:'Press pecho declinado con mancuernas'},
       {id:'cruce-poleas-fondos',name:'Cruce en poleas desde abajo + Fondo en paralelas', series:'4', reps:'10/10', rest:'60s', tip:'Superserie: 10 cruces de abajo hacia arriba y sin descanso 10 fondos en paralelas', group:'Pecho', ytQuery:'Cruce en poleas desde abajo hacia arriba y fondos en paralelas'},
     ]},
-  { id:'martes', label:'Martes', short:'Mar', muscle:'Espalda (Luciano Fitness)', color:'#2EC4B6', icon:'🏋️', focus:'Rutina Personal Trainer Luciano Fitness', rest:false, walk:false,
+  { id:'martes', label:'Martes', short:'Mar', muscle:'Espalda (Luciano Fitness)', color:'#2EC4B6', icon:'🏋️', focus:'Rutina Martes 08/12 — Personal Trainer Luciano Fitness', rest:false, walk:false,
     exercises:[
       {id:'pullover-polea-corta', name:'Pull over en polea con barra corta', series:'4', reps:'15', rest:'60s', tip:'Brazos casi extendidos, bajá la barra hasta los muslos apretando dorsales', group:'Espalda', ytQuery:'Pull over en polea con barra corta espalda'},
       {id:'remo-serrucho',        name:'Remo serrucho con mancuernas',       series:'4', reps:'12', rest:'60s', tip:'Apoyá mano y rodilla firme en banco, llevá el codo hacia la cadera', group:'Espalda', ytQuery:'Remo serrucho con mancuerna espalda'},
@@ -1008,11 +1065,7 @@ function renderDay() {
   html += `</div>`;
 
   if (d.isRest) {
-    const restTitle = d.id === 'martes' ? 'Feriado — Día Libre' : 'Día de Descanso Completo';
-    const restText = d.id === 'martes'
-      ? 'Hoy es feriado, no se entrena. Aprovechá para descansar y recuperar el pecho.'
-      : 'El descanso es parte del entrenamiento. El músculo se regenera y crece.';
-    html += `<div class="rest-card"><div class="rest-icon">${d.icon}</div><div class="rest-title">${restTitle}</div><div class="rest-text">${restText}</div></div>`;
+    html += `<div class="rest-card"><div class="rest-icon">😴</div><div class="rest-title">Día de Descanso Completo</div><div class="rest-text">El descanso es parte del entrenamiento. El músculo se regenera y crece.</div></div>`;
   } else if (d.walk) {
     html += `<div class="rest-card"><div class="rest-icon">🚶</div><div class="rest-title">Caminata Activa</div><div class="rest-text">1 hora de caminata a ritmo moderado. FC entre 50–65% del máximo. Favorece la recuperación y acelera la quema de grasa.</div></div>`;
   } else {
@@ -1073,6 +1126,7 @@ function renderDay() {
     });
   }
   document.getElementById('day-content').innerHTML = html;
+  renderRoutineWeightsSummary();
 }
 
 window.toggleEx = (id) => {
@@ -1139,6 +1193,65 @@ window.doUncompleteEx = (dayId, exId) => {
   uncompleteEx(dayId, exId);
   renderDay();
   updateHeaderStats();
+};
+
+
+function renderRoutineWeightsSummary() {
+  const wrap = document.getElementById('routine-weights-summary');
+  if (!wrap) return;
+  const trainingDays = DAYS.map((d, idx) => ({ ...d, idx })).filter(d => Array.isArray(d.exercises) && d.exercises.length > 0);
+  if (!trainingDays.length) { wrap.innerHTML = ''; return; }
+
+  let blocks = '';
+  trainingDays.forEach((d, rIdx) => {
+    const items = d.exercises.map((ex, eIdx) => {
+      const last = getLastWeight(ex.id);
+      const valStr = last !== null ? last : '';
+      return `<div class="rw-ex-item">
+        <div class="rw-ex-label" title="${ex.name}"><span>Ej ${eIdx + 1}:</span>${ex.name}</div>
+        <div class="rw-kg-box">
+          <input class="rw-kg-input" type="number" id="rw-${ex.id}" min="0" step="0.5" placeholder="—" value="${valStr}"
+            onchange="saveQuickWeight('${ex.id}', this.value)"
+            onkeydown="if(event.key==='Enter'){saveQuickWeight('${ex.id}', this.value);this.blur();}">
+          <span class="rw-kg-unit">kg</span>
+        </div>
+      </div>`;
+    }).join('');
+
+    blocks += `<div class="rw-day-block">
+      <div class="rw-day-head">
+        <div class="rw-day-name">
+          <span style="width:9px;height:9px;border-radius:50%;background:${d.color};display:inline-block"></span>
+          <span>Rutina ${rIdx + 1} (${d.label}) — ${d.muscle}</span>
+        </div>
+        <button class="rw-jump-btn" onclick="switchDay(${d.idx});window.scrollTo({top:0,behavior:'smooth'})">Ver día</button>
+      </div>
+      <div class="rw-ex-grid">${items}</div>
+    </div>`;
+  });
+
+  wrap.innerHTML = `<div class="routine-weights-card">
+    <div class="rw-title">⚖️ Pesos por Rutina y Ejercicio</div>
+    <div class="rw-sub">Cargá o editá los kg de cada ejercicio en cualquier rutina (Rutina 1, Rutina 2, etc.) y se guardan automáticamente.</div>
+    ${blocks}
+  </div>`;
+}
+
+window.saveQuickWeight = (exId, rawVal) => {
+  if (rawVal === '' || rawVal === null || rawVal === undefined) return;
+  const kg = parseFloat(rawVal);
+  if (isNaN(kg) || kg < 0) return;
+  saveWeight(exId, kg);
+  updateHeaderStats();
+  const badge = document.querySelector('[data-badge="' + exId + '"]');
+  if (badge) badge.textContent = kg + ' kg';
+  const mainInput = document.getElementById('w-' + exId);
+  if (mainInput) mainInput.value = kg;
+  document.querySelectorAll('#rw-' + exId).forEach(inp => {
+    inp.value = kg;
+    inp.style.borderColor = '#4CAF50';
+    setTimeout(() => { inp.style.borderColor = ''; }, 900);
+  });
 };
 
 // ── HEADER STATS ─────────────────────────────────
