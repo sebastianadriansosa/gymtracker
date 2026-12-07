@@ -339,6 +339,12 @@
       <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.6 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 7.9 2.9l5.7-5.7C34.2 6.5 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.5 16 19 12 24 12c3.1 0 5.8 1.1 7.9 2.9l5.7-5.7C34.2 6.5 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.3 35.3 26.8 36 24 36c-5.2 0-9.6-3.3-11.3-8H6.3C9.7 35.8 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.3 5.6l6.2 5.2C37.3 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
       Continuar con Google
     </button>
+    <div style="margin-top:20px;padding-top:18px;border-top:1px solid #222;text-align:left">
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;text-align:center">Acceso Profesor / Admin</div>
+      <input id="admin-user" type="text" placeholder="Usuario" autocomplete="username" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;margin-bottom:8px;outline:none">
+      <input id="admin-pass" type="password" placeholder="Clave" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginWithAdmin()" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;margin-bottom:10px;outline:none">
+      <button onclick="loginWithAdmin()" style="width:100%;padding:11px;background:var(--bg3);color:var(--accent);border:1px solid var(--accent);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;cursor:pointer;text-transform:uppercase;letter-spacing:1px">Entrar como Admin</button>
+    </div>
     <div class="login-footer">Tus datos se guardan de forma segura en la nube.<br>Solo vos podés ver tu información.</div>
   </div>
 </div>
@@ -442,7 +448,14 @@ const DAYS = [
       {id:'press-declinado',    name:'Pecho declinado con mancuernas',             series:'4', reps:'12',    rest:'60s', tip:'Mantené los hombros apoyados en el banco y controlá el recorrido', group:'Pecho', ytQuery:'Press pecho declinado con mancuernas'},
       {id:'cruce-poleas-fondos',name:'Cruce en poleas desde abajo + Fondo en paralelas', series:'4', reps:'10/10', rest:'60s', tip:'Superserie: 10 cruces de abajo hacia arriba y sin descanso 10 fondos en paralelas', group:'Pecho', ytQuery:'Cruce en poleas desde abajo hacia arriba y fondos en paralelas'},
     ]},
-  { id:'martes', label:'Martes', short:'Mar', muscle:'Feriado / Descanso', color:'#666', icon:'🇦🇷', focus:'Feriado nacional — Sin entrenamiento', rest:false, walk:false, isRest:true, exercises:[] },
+  { id:'martes', label:'Martes', short:'Mar', muscle:'Espalda (Luciano Fitness)', color:'#2EC4B6', icon:'🏋️', focus:'Rutina Personal Trainer Luciano Fitness', rest:false, walk:false,
+    exercises:[
+      {id:'pullover-polea-corta', name:'Pull over en polea con barra corta', series:'4', reps:'15', rest:'60s', tip:'Brazos casi extendidos, bajá la barra hasta los muslos apretando dorsales', group:'Espalda', ytQuery:'Pull over en polea con barra corta espalda'},
+      {id:'remo-serrucho',        name:'Remo serrucho con mancuernas',       series:'4', reps:'12', rest:'60s', tip:'Apoyá mano y rodilla firme en banco, llevá el codo hacia la cadera', group:'Espalda', ytQuery:'Remo serrucho con mancuerna espalda'},
+      {id:'dominadas-abierto',    name:'Dominadas colgado agarre abierto',   series:'4', reps:'12', rest:'60s', tip:'Iniciá el movimiento bajando los hombros y llevando el pecho hacia la barra', group:'Espalda', ytQuery:'Dominadas agarre abierto espalda'},
+      {id:'remo-barra-prono',     name:'Remo con barra parado agarre prono', series:'4', reps:'12', rest:'60s', tip:'Torso inclinado a 45°, espalda neutra y tirá con los codos hacia atrás', group:'Espalda', ytQuery:'Remo con barra agarre prono espalda'},
+      {id:'remo-supino-dominadas',name:'Remo con barra agarre supino + Dominadas agarre cerrado', series:'4', reps:'10/10', rest:'60s', tip:'Superserie: 10 remos con palmas hacia arriba y sin descanso 10 dominadas agarre cerrado', group:'Espalda', ytQuery:'Remo con barra agarre supino y dominadas agarre cerrado'},
+    ]},
   { id:'miercoles', label:'Miércoles', short:'Mié', muscle:'Piernas + Glúteos', color:'#9B5DE5', icon:'🦵', focus:'Tren inferior sin impacto en rodillas', rest:false, walk:false,
     exercises:[
       {id:'peso-muerto-rumano', name:'Peso muerto rumano (barra o mancuernas)', series:'4',reps:'10–12',rest:'60s',tip:'Bisagra de cadera, espalda recta. Cero impacto de rodilla.',group:'Piernas'},
@@ -476,6 +489,7 @@ const DAYS = [
 
 // ── STATE ────────────────────────────────────────
 let currentUser = null;
+let isAdminMode = false;
 let userData = { weights: {}, checkins: [] };
 
 // ── AUTH ─────────────────────────────────────────
@@ -488,8 +502,38 @@ window.loginWithGoogle = async () => {
   }
 };
 
+window.loginWithAdmin = () => {
+  const u = (document.getElementById('admin-user').value || '').trim().toLowerCase();
+  const p = document.getElementById('admin-pass').value || '';
+  if (u === 'admin' && p === 'Gym2026@') {
+    isAdminMode = true;
+    sessionStorage.setItem('gymtracker_admin', '1');
+    currentUser = { uid: 'admin-viewer', displayName: 'Luciano Fitness (Admin)', email: 'Acceso Profesor' };
+    try {
+      const cached = localStorage.getItem('gymtracker_admin_data');
+      userData = cached ? JSON.parse(cached) : { weights: {}, checkins: [] };
+    } catch(e) { userData = { weights: {}, checkins: [] }; }
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app-screen').style.display = 'flex';
+    document.getElementById('user-name').textContent = currentUser.displayName;
+    document.getElementById('user-email').textContent = currentUser.email;
+    init();
+  } else {
+    alert('Usuario o clave incorrectos.');
+  }
+};
+
 window.logout = async () => {
   toggleUserMenu();
+  if (isAdminMode) {
+    isAdminMode = false;
+    sessionStorage.removeItem('gymtracker_admin');
+    currentUser = null;
+    userData = { weights: {}, checkins: [] };
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('app-screen').style.display = 'none';
+    return;
+  }
   await signOut(auth);
 };
 
@@ -505,6 +549,8 @@ document.addEventListener('click', e => {
 onAuthStateChanged(auth, async user => {
   document.getElementById('loading-screen').style.display = 'none';
   if (user) {
+    isAdminMode = false;
+    sessionStorage.removeItem('gymtracker_admin');
     currentUser = user;
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app-screen').style.display = 'flex';
@@ -515,6 +561,18 @@ onAuthStateChanged(auth, async user => {
         `<img src="${user.photoURL}" class="user-avatar" id="user-avatar" onclick="toggleUserMenu()">`;
     }
     await loadUserData();
+    init();
+  } else if (sessionStorage.getItem('gymtracker_admin') === '1') {
+    isAdminMode = true;
+    currentUser = { uid: 'admin-viewer', displayName: 'Luciano Fitness (Admin)', email: 'Acceso Profesor' };
+    try {
+      const cached = localStorage.getItem('gymtracker_admin_data');
+      userData = cached ? JSON.parse(cached) : { weights: {}, checkins: [] };
+    } catch(e) { userData = { weights: {}, checkins: [] }; }
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app-screen').style.display = 'flex';
+    document.getElementById('user-name').textContent = currentUser.displayName;
+    document.getElementById('user-email').textContent = currentUser.email;
     init();
   } else {
     currentUser = null;
@@ -530,6 +588,7 @@ function userDoc() {
 }
 
 async function loadUserData() {
+  if (isAdminMode) return;
   try {
     const snap = await getDoc(userDoc());
     if (snap.exists()) userData = snap.data();
@@ -538,6 +597,10 @@ async function loadUserData() {
 }
 
 async function persistData() {
+  if (isAdminMode) {
+    try { localStorage.setItem('gymtracker_admin_data', JSON.stringify(userData)); } catch(e) {}
+    return;
+  }
   try { await setDoc(userDoc(), userData, { merge: true }); } catch(e) { console.error(e); }
 }
 
@@ -1127,7 +1190,7 @@ function updateHeaderStats() {
   for (let i = 0; i < 365; i++) {
     const ds = check.toISOString().slice(0,10);
     const dw = check.getDay(); // 0=Sun,1=Mon...4=Thu
-    const isThursday = dw === 4 || dw === 2;
+    const isThursday = dw === 4;
     const isTrained = doneDates.has(ds);
 
     if (i === 0 && !isTrained && !isThursday) {
@@ -1196,7 +1259,7 @@ function renderAttendanceCalendar(){
   days.forEach(d=>{
     const ds=d.toISOString().slice(0,10);
     const done=checkins.some(c=>c.startsWith(ds));
-    const isRest=d.getDay()===4 || d.getDay()===2;
+    const isRest=d.getDay()===4;
     let cls='cal-cell';if(done)cls+=' done';else if(isRest)cls+=' rest';if(ds===todayS)cls+=' today';
     html+=`<div class="${cls}">${d.getDate()}</div>`;
   });
