@@ -346,7 +346,7 @@
 <!-- App -->
 <div id="app-screen">
   <header>
-    <div class="logo">GymTracker<span>Rutina de Musculación</span></div>
+    <div class="logo">GymTracker<span>Personal Trainer: Luciano Fitness</span></div>
     <div class="header-right">
       <div class="header-stats">
         <div class="hstat"><div class="hstat-val" id="hs-week">1</div><div class="hstat-label">Semana</div></div>
@@ -434,23 +434,16 @@ const db = getFirestore(app);
 
 // ── DATA ─────────────────────────────────────────
 const DAYS = [
-  { id:'lunes', label:'Lunes', short:'Lun', muscle:'Pecho + Tríceps', color:'#FF6B35', icon:'💪', focus:'Empuje superior', rest:false, walk:false,
+  { id:'lunes', label:'Lunes', short:'Lun', muscle:'Pecho (Luciano Fitness)', color:'#FF6B35', icon:'💪', focus:'Rutina Personal Trainer Luciano Fitness', rest:false, walk:false,
     exercises:[
-      {id:'press-banco',     name:'Press de banco plano',          series:'4',reps:'10–12',rest:'60s',tip:'Controlá la bajada en 3 seg',group:'Pecho'},
-      {id:'press-inclinado', name:'Press inclinado con mancuernas',series:'3',reps:'10–12',rest:'60s',tip:'Ángulo 30–45°, no más',group:'Pecho'},
-      {id:'aperturas',       name:'Aperturas en máquina o cables', series:'3',reps:'12–15',rest:'45s',tip:'Sentí el estiramiento en el pecho',group:'Pecho'},
-      {id:'fondos',          name:'Fondos en paralelas',           series:'3',reps:'10–12',rest:'60s',tip:'Torso recto para más tríceps',group:'Tríceps'},
-      {id:'triceps-polea',   name:'Extensiones de tríceps en polea',series:'3',reps:'12–15',rest:'45s',tip:'Codos fijos, solo mueve el antebrazo',group:'Tríceps'},
+      {id:'apertura-inclinado', name:'Apertura con mancuernas en banco inclinado', series:'4', reps:'15',    rest:'60s', tip:'Codos semiflexionados, abrí bien el pecho sin bajar de más', group:'Pecho', ytQuery:'Apertura con mancuernas en banco inclinado'},
+      {id:'press-plano',        name:'Pecho plano con mancuernas',                 series:'4', reps:'12',    rest:'60s', tip:'Controlá la bajada y empujá firme sin chocar las mancuernas arriba', group:'Pecho', ytQuery:'Press pecho plano con mancuernas'},
+      {id:'press-inclinado',    name:'Pecho inclinado con mancuernas',             series:'4', reps:'12',    rest:'60s', tip:'Banco a 30–45°, bajada controlada hacia la parte alta del pecho', group:'Pecho', ytQuery:'Press pecho inclinado con mancuernas'},
+      {id:'press-declinado',    name:'Pecho declinado con mancuernas',             series:'4', reps:'12',    rest:'60s', tip:'Mantené los hombros apoyados en el banco y controlá el recorrido', group:'Pecho', ytQuery:'Press pecho declinado con mancuernas'},
+      {id:'cruce-poleas-fondos',name:'Cruce en poleas desde abajo + Fondo en paralelas', series:'4', reps:'10/10', rest:'60s', tip:'Superserie: 10 cruces de abajo hacia arriba y sin descanso 10 fondos en paralelas', group:'Pecho', ytQuery:'Cruce en poleas desde abajo hacia arriba y fondos en paralelas'},
     ]},
-  { id:'martes', label:'Martes', short:'Mar', muscle:'Espalda + Bíceps', color:'#2EC4B6', icon:'🏋️', focus:'Tirón superior', rest:false, walk:false,
-    exercises:[
-      {id:'dominadas',    name:'Dominadas o jalón al pecho',    series:'4',reps:'8–12', rest:'60s',tip:'Tirá con los codos hacia las caderas',group:'Espalda'},
-      {id:'remo-barra',   name:'Remo con barra o mancuerna',   series:'4',reps:'10–12',rest:'60s',tip:'Pecho apoyado, espalda plana',group:'Espalda'},
-      {id:'remo-maquina', name:'Remo en máquina o polea baja', series:'3',reps:'12–15',rest:'45s',tip:'Apretá la espalda al llegar al pecho',group:'Espalda'},
-      {id:'curl-ez',      name:'Curl de bíceps con barra EZ',  series:'3',reps:'10–12',rest:'45s',tip:'No balancees el torso',group:'Bíceps'},
-      {id:'curl-martillo',name:'Curl martillo con mancuernas', series:'3',reps:'12–15',rest:'45s',tip:'Trabajá el braquial',group:'Bíceps'},
-    ]},
-  { id:'miercoles', label:'Miércoles', short:'Mié', muscle:'Piernas + Glúteos', color:'#9B5DE5', icon:'🦵', focus:'Tren inferior completo', rest:false, walk:false,
+  { id:'martes', label:'Martes', short:'Mar', muscle:'Feriado / Descanso', color:'#666', icon:'🇦🇷', focus:'Feriado nacional — Sin entrenamiento', rest:false, walk:false, isRest:true, exercises:[] },
+  { id:'miercoles', label:'Miércoles', short:'Mié', muscle:'Piernas + Glúteos', color:'#9B5DE5', icon:'🦵', focus:'Tren inferior sin impacto en rodillas', rest:false, walk:false,
     exercises:[
       {id:'peso-muerto-rumano', name:'Peso muerto rumano (barra o mancuernas)', series:'4',reps:'10–12',rest:'60s',tip:'Bisagra de cadera, espalda recta. Cero impacto de rodilla.',group:'Piernas'},
       {id:'glute-bridge', name:'Puente de glúteos unilateral', series:'4',reps:'12–15 c/lado',rest:'60s',tip:'Empujá con el talón, excelente activación sin presión en rodillas',group:'Glúteos'},
@@ -469,14 +462,14 @@ const DAYS = [
       {id:'plancha',       name:'Plancha frontal',                     series:'3',reps:'30–45 seg',rest:'30s',tip:'Cuerpo recto como tabla',group:'Core'},
       {id:'crunch-polea',  name:'Crunch en polea o máquina',           series:'3',reps:'15–20',rest:'30s',tip:'Contracción deliberada',group:'Core'},
     ]},
-  { id:'sabado', label:'Sábado', short:'Sáb', muscle:'Full Body / Repaso', color:'#F4A261', icon:'⚡', focus:'Compuestos + rezagados', rest:false, walk:false,
+  { id:'sabado', label:'Sábado', short:'Sáb', muscle:'Full Body / Repaso', color:'#F4A261', icon:'⚡', focus:'Compuestos + rezagados (sin impacto)', rest:false, walk:false,
     exercises:[
-      {id:'peso-muerto', name:'Peso muerto rumano con mancuernas',series:'4',reps:'10–12',rest:'60s',tip:'Espalda recta, cadera hacia atrás',group:'Espalda'},
-      {id:'pullover', name:'Pull-over en polea o mancuerna', series:'3',reps:'12–15',rest:'45s',tip:'Conecta pecho y espalda',group:'Pecho'},
-      {id:'abductores', name:'Abductores en máquina o polea', series:'3',reps:'15',rest:'45s',tip:'Espalda apoyada, apertura controlada',group:'Piernas'},
-      {id:'press-cerrado', name:'Fondos o press cerrado tríceps', series:'3',reps:'12', rest:'45s',tip:'Agarre estrecho',group:'Tríceps'},
-      {id:'curl-concentrado', name:'Curl concentrado bíceps', series:'3',reps:'12 c/brazo',rest:'45s',tip:'Máxima contracción arriba',group:'Bíceps'},
-      {id:'plancha-lateral', name:'Plancha lateral', series:'3',reps:'20–30 seg c/lado',rest:'30s',tip:'Trabajá el oblicuo',group:'Core'},
+      {id:'peso-muerto',      name:'Peso muerto rumano con mancuernas',series:'4',reps:'10–12',rest:'60s',tip:'Espalda recta, cadera hacia atrás',group:'Espalda'},
+      {id:'pullover',         name:'Pull-over en polea o mancuerna',   series:'3',reps:'12–15',rest:'45s',tip:'Conecta pecho y espalda',group:'Pecho'},
+      {id:'abductores',       name:'Abductores en máquina o polea',    series:'3',reps:'15',   rest:'45s',tip:'Espalda apoyada, apertura controlada',group:'Piernas'},
+      {id:'press-cerrado',    name:'Fondos o press cerrado tríceps',   series:'3',reps:'12',   rest:'45s',tip:'Agarre estrecho',group:'Tríceps'},
+      {id:'curl-concentrado', name:'Curl concentrado bíceps',          series:'3',reps:'12 c/brazo',rest:'45s',tip:'Máxima contracción arriba',group:'Bíceps'},
+      {id:'plancha-lateral',  name:'Plancha lateral',                  series:'3',reps:'20–30 seg c/lado',rest:'30s',tip:'Trabajá el oblicuo',group:'Core'},
     ]},
   { id:'domingo', label:'Domingo', short:'Dom', muscle:'Caminata', color:'#4CAF50', icon:'🚶', focus:'Cardio suave + recuperación', rest:false, walk:true, isRest:false, exercises:[] },
 ];
@@ -952,7 +945,11 @@ function renderDay() {
   html += `</div>`;
 
   if (d.isRest) {
-    html += `<div class="rest-card"><div class="rest-icon">😴</div><div class="rest-title">Día de Descanso Completo</div><div class="rest-text">El descanso es parte del entrenamiento. El músculo se regenera y crece.</div></div>`;
+    const restTitle = d.id === 'martes' ? 'Feriado — Día Libre' : 'Día de Descanso Completo';
+    const restText = d.id === 'martes'
+      ? 'Hoy es feriado, no se entrena. Aprovechá para descansar y recuperar el pecho.'
+      : 'El descanso es parte del entrenamiento. El músculo se regenera y crece.';
+    html += `<div class="rest-card"><div class="rest-icon">${d.icon}</div><div class="rest-title">${restTitle}</div><div class="rest-text">${restText}</div></div>`;
   } else if (d.walk) {
     html += `<div class="rest-card"><div class="rest-icon">🚶</div><div class="rest-title">Caminata Activa</div><div class="rest-text">1 hora de caminata a ritmo moderado. FC entre 50–65% del máximo. Favorece la recuperación y acelera la quema de grasa.</div></div>`;
   } else {
@@ -960,7 +957,8 @@ function renderDay() {
       const last = getLastWeight(ex.id);
       const history = getWeights(ex.id);
       const badge = last !== null ? `${last} kg` : '— kg';
-      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name + ' ejercicio como hacer')}`;
+      const ytTerm = ex.ytQuery || (ex.name + ' ejercicio como hacer');
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ytTerm)}`;
       html += `<div class="exercise-card">
         <div class="ex-header" onclick="toggleEx('${ex.id}')">
           <div class="ex-num" style="background:${d.color}22;color:${d.color}">${i+1}</div>
@@ -1129,7 +1127,7 @@ function updateHeaderStats() {
   for (let i = 0; i < 365; i++) {
     const ds = check.toISOString().slice(0,10);
     const dw = check.getDay(); // 0=Sun,1=Mon...4=Thu
-    const isThursday = dw === 4;
+    const isThursday = dw === 4 || dw === 2;
     const isTrained = doneDates.has(ds);
 
     if (i === 0 && !isTrained && !isThursday) {
@@ -1198,7 +1196,7 @@ function renderAttendanceCalendar(){
   days.forEach(d=>{
     const ds=d.toISOString().slice(0,10);
     const done=checkins.some(c=>c.startsWith(ds));
-    const isRest=d.getDay()===4;
+    const isRest=d.getDay()===4 || d.getDay()===2;
     let cls='cal-cell';if(done)cls+=' done';else if(isRest)cls+=' rest';if(ds===todayS)cls+=' today';
     html+=`<div class="${cls}">${d.getDate()}</div>`;
   });
