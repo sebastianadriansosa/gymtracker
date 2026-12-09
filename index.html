@@ -294,60 +294,42 @@
   .cal-cell.today { border: 2px solid var(--accent); }
 
   
-  /* ── ROUTINE WEIGHTS SUMMARY ── */
-  .routine-weights-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 18px; margin-top: 20px;
+
+  /* ── PER-SERIES WEIGHTS ── */
+  .series-weights-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 8px; margin-bottom: 10px;
   }
-  .rw-title {
-    font-family: 'Bebas Neue', sans-serif; font-size: 20px;
-    letter-spacing: 1.5px; color: var(--accent); margin-bottom: 4px;
-  }
-  .rw-sub {
-    font-size: 12px; color: var(--muted); margin-bottom: 14px;
-  }
-  .rw-day-block {
+  .sw-item {
     background: var(--bg3); border: 1px solid var(--border);
-    border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px;
+    border-radius: var(--radius-sm); padding: 8px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
   }
-  .rw-day-block:last-child { margin-bottom: 0; }
-  .rw-day-head {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+  .sw-label {
+    font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase;
   }
-  .rw-day-name {
-    font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;
+  .sw-input-wrap {
+    display: flex; align-items: center; gap: 4px;
   }
-  .rw-jump-btn {
-    background: none; border: 1px solid #333; color: var(--muted);
-    border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 700;
-    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .15s;
+  .sw-input {
+    width: 58px; background: var(--bg2); border: 1px solid #333;
+    border-radius: 5px; padding: 5px 6px; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700;
+    text-align: right; outline: none; transition: border-color .2s;
   }
-  .rw-jump-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .rw-ex-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 8px;
+  .sw-input:focus { border-color: var(--accent); }
+  .sw-unit { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .sw-actions {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px;
   }
-  .rw-ex-item {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 8px; background: var(--bg2); border: 1px solid var(--border);
-    border-radius: 6px; padding: 7px 10px; font-size: 12px;
+  .sw-hint { font-size: 11px; color: var(--muted); }
+  .history-series-tags {
+    display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px;
   }
-  .rw-ex-label {
-    color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  .hs-tag {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2px 6px; font-size: 10px; color: #ccc;
   }
-  .rw-ex-label span { color: var(--muted); font-weight: 700; margin-right: 4px; }
-  .rw-kg-box {
-    display: flex; align-items: center; gap: 4px; flex-shrink: 0;
-  }
-  .rw-kg-input {
-    width: 64px; background: var(--bg3); border: 1px solid #333;
-    border-radius: 5px; padding: 4px 6px; color: var(--accent);
-    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700;
-    text-align: right; outline: none;
-  }
-  .rw-kg-input:focus { border-color: var(--accent); }
-  .rw-kg-unit { font-size: 11px; color: var(--muted); font-weight: 700; }
 
   /* ── MODAL ── */
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px; }
@@ -437,7 +419,6 @@
     <div id="view-rutina" class="view active">
       <div class="day-tabs" id="day-tabs"></div>
       <div id="day-content"></div>
-      <div id="routine-weights-summary"></div>
     </div>
     <div id="view-reportes" class="view">
       <div class="report-grid" id="report-stats"></div>
@@ -513,14 +494,13 @@ const DAYS = [
       {id:'remo-barra-prono',     name:'Remo con barra parado agarre prono', series:'4', reps:'12', rest:'60s', tip:'Torso inclinado a 45°, espalda neutra y tirá con los codos hacia atrás', group:'Espalda', ytQuery:'Remo con barra agarre prono espalda'},
       {id:'remo-supino-dominadas',name:'Remo con barra agarre supino + Dominadas agarre cerrado', series:'4', reps:'10/10', rest:'60s', tip:'Superserie: 10 remos con palmas hacia arriba y sin descanso 10 dominadas agarre cerrado', group:'Espalda', ytQuery:'Remo con barra agarre supino y dominadas agarre cerrado'},
     ]},
-  { id:'miercoles', label:'Miércoles', short:'Mié', muscle:'Piernas + Glúteos', color:'#9B5DE5', icon:'🦵', focus:'Tren inferior sin impacto en rodillas', rest:false, walk:false,
+  { id:'miercoles', label:'Miércoles', short:'Mié', muscle:'Piernas (Luciano Fitness)', color:'#9B5DE5', icon:'🦵', focus:'Rutina Miércoles 10/12 — Personal Trainer Luciano Fitness', rest:false, walk:false,
     exercises:[
-      {id:'peso-muerto-rumano', name:'Peso muerto rumano (barra o mancuernas)', series:'4',reps:'10–12',rest:'60s',tip:'Bisagra de cadera, espalda recta. Cero impacto de rodilla.',group:'Piernas'},
-      {id:'glute-bridge', name:'Puente de glúteos unilateral', series:'4',reps:'12–15 c/lado',rest:'60s',tip:'Empujá con el talón, excelente activación sin presión en rodillas',group:'Glúteos'},
-      {id:'extensiones',  name:'Extensiones de cuádriceps (Rango corto)', series:'3',reps:'15',   rest:'45s',tip:'Sostené 2 seg arriba. Evitá la flexión profunda inicial.',group:'Piernas'},
-      {id:'curl-femoral', name:'Curl femoral tumbado',             series:'3',reps:'12–15',rest:'45s',tip:'Controlá la bajada',group:'Piernas'},
-      {id:'hip-thrust',   name:'Hip thrust con barra o mancuerna', series:'4',reps:'12–15',rest:'60s',tip:'Apretá el glúteo arriba, sostené 1 seg',group:'Glúteos'},
-      {id:'pantorrillas', name:'Elevación de pantorrillas de pie', series:'3',reps:'20',   rest:'30s',tip:'Rango completo, lento',group:'Piernas'},
+      {id:'sentadilla-mancuernas',   name:'Sentadilla con mancuernas',                                          series:'4', reps:'12',         rest:'60s', tip:'Espalda neutra, bajá controlado llevando la cadera hacia atrás y empujá con talones', group:'Piernas', ytQuery:'Sentadilla con mancuernas técnica'},
+      {id:'subidas-cajon',           name:'Subidas al cajón con mancuernas',                                    series:'3', reps:'10 c/pierna',rest:'60s', tip:'Apoyá todo el pie en el cajón y subí impulsándote con esa pierna sin rebotar', group:'Piernas', ytQuery:'Subidas al cajon con mancuernas piernas'},
+      {id:'estocadas-bulgaras',      name:'Estocadas búlgaras con mancuernas',                                  series:'3', reps:'12',         rest:'60s', tip:'Torso ligeramente inclinado adelante, bajá vertical controlando el equilibrio', group:'Piernas', ytQuery:'Estocadas bulgaras con mancuernas'},
+      {id:'peso-muerto-gemelos',     name:'Peso muerto con mancuernas + Gemelos sentado en máquina',            series:'4', reps:'12/12',      rest:'60s', tip:'Superserie: 12 pesos muertos con espalda recta y sin descanso 12 elevaciones de gemelos sentado', group:'Piernas', ytQuery:'Peso muerto con mancuernas y gemelos sentado en maquina'},
+      {id:'prensa-piernas',          name:'Prensa',                                                             series:'3', reps:'10',         rest:'60s', tip:'Pies ancho de hombros, bajá controlado sin despegar la zona lumbar y no bloquees rodillas arriba', group:'Piernas', ytQuery:'Prensa de piernas tecnica correcta'},
     ]},
   { id:'jueves', label:'Jueves', short:'Jue', muscle:'Descanso', color:'#666', icon:'😴', focus:'Recuperación activa', rest:false, walk:false, isRest:true, exercises:[] },
   { id:'viernes', label:'Viernes', short:'Vie', muscle:'Hombros + Core', color:'#F72585', icon:'🔥', focus:'Deltoides completo + estabilidad', rest:false, walk:false,
@@ -678,13 +658,17 @@ function dateForDayIndex(dayIndex) {
   return target.toISOString().slice(0,10);
 }
 
-function saveWeight(exId, kg) {
+function saveSeriesWeights(exId, seriesArray) {
   if (!userData.weights) userData.weights = {};
   if (!userData.weights[exId]) userData.weights[exId] = [];
+  const valid = seriesArray.filter(v => typeof v === 'number' && !isNaN(v) && v >= 0);
+  if (!valid.length) return;
+  const maxKg = Math.max(...valid);
   const today = todayStr();
+  const entry = { date: today, kg: maxKg, series: seriesArray };
   const idx = userData.weights[exId].findIndex(e => e.date === today);
-  if (idx >= 0) userData.weights[exId][idx].kg = kg;
-  else userData.weights[exId].push({ date: today, kg });
+  if (idx >= 0) userData.weights[exId][idx] = entry;
+  else userData.weights[exId].push(entry);
   persistData();
 }
 
@@ -695,6 +679,41 @@ function getWeights(exId) {
 function getLastWeight(exId) {
   const w = getWeights(exId);
   return w.length ? w[w.length-1].kg : null;
+}
+
+function getLastSeriesWeights(exId, numSeries) {
+  const w = getWeights(exId);
+  if (!w.length) return Array(numSeries).fill(null);
+  const last = w[w.length - 1];
+  if (Array.isArray(last.series) && last.series.length) {
+    return Array.from({ length: numSeries }, (_, idx) =>
+      last.series[idx] !== undefined && last.series[idx] !== null ? last.series[idx] : null
+    );
+  }
+  return Array(numSeries).fill(last.kg ?? null);
+}
+
+function formatSeriesBadge(exId, numSeries) {
+  const w = getWeights(exId);
+  if (!w.length) return '— kg';
+  const last = w[w.length - 1];
+  if (Array.isArray(last.series)) {
+    const vals = last.series.filter(v => v !== null && v !== undefined && !isNaN(v));
+    if (vals.length) {
+      const unique = [...new Set(vals)];
+      if (unique.length === 1) return `${unique[0]} kg`;
+      return `${Math.min(...vals)}–${Math.max(...vals)} kg`;
+    }
+  }
+  return last.kg !== null && last.kg !== undefined ? `${last.kg} kg` : '— kg';
+}
+
+function formatSeriesTagsHtml(entry) {
+  if (!entry || !Array.isArray(entry.series)) return '';
+  const tags = entry.series
+    .map((v, idx) => (v !== null && v !== undefined && !isNaN(v)) ? `<span class="hs-tag">S${idx + 1}: ${v} kg</span>` : '')
+    .filter(Boolean);
+  return tags.length ? `<div class="history-series-tags">${tags.join('')}</div>` : '';
 }
 
 function checkInDay(dayId) {
@@ -1070,11 +1089,22 @@ function renderDay() {
     html += `<div class="rest-card"><div class="rest-icon">🚶</div><div class="rest-title">Caminata Activa</div><div class="rest-text">1 hora de caminata a ritmo moderado. FC entre 50–65% del máximo. Favorece la recuperación y acelera la quema de grasa.</div></div>`;
   } else {
     d.exercises.forEach((ex, i) => {
-      const last = getLastWeight(ex.id);
+      const totalSeries = parseInt(ex.series) || 3;
+      const lastSeries = getLastSeriesWeights(ex.id, totalSeries);
       const history = getWeights(ex.id);
-      const badge = last !== null ? `${last} kg` : '— kg';
+      const badge = formatSeriesBadge(ex.id, totalSeries);
       const ytTerm = ex.ytQuery || (ex.name + ' ejercicio como hacer');
       const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ytTerm)}`;
+      const seriesInputsHtml = Array.from({ length: totalSeries }, (_, sIdx) => {
+        const val = lastSeries[sIdx] !== null && lastSeries[sIdx] !== undefined ? lastSeries[sIdx] : '';
+        return `<div class="sw-item">
+          <span class="sw-label">Serie ${sIdx + 1}</span>
+          <div class="sw-input-wrap">
+            <input class="sw-input" type="number" id="w-${ex.id}-s${sIdx}" data-ex="${ex.id}" data-sidx="${sIdx}" placeholder="0" min="0" step="0.5" value="${val}">
+            <span class="sw-unit">kg</span>
+          </div>
+        </div>`;
+      }).join('');
       html += `<div class="exercise-card">
         <div class="ex-header" onclick="toggleEx('${ex.id}')">
           <div class="ex-num" style="background:${d.color}22;color:${d.color}">${i+1}</div>
@@ -1091,7 +1121,6 @@ function renderDay() {
           <div class="timer-wrap" id="timer-widget-${ex.id}">
             ${(()=>{
               const restSecs = getRestSeconds(ex.rest);
-              const totalSeries = parseInt(ex.series) || 3;
               initTimer(ex.id, totalSeries, restSecs);
               if(timerState[ex.id]) timerState[ex.id].dayId = d.id;
               const t = timerState[ex.id];
@@ -1101,11 +1130,11 @@ function renderDay() {
               <div class="timer-btns"><button class="tbtn tbtn-start" onclick="timerStart('${ex.id}')">▶ Iniciar serie</button></div>`;
             })()}
           </div>
-          <div class="weight-label">Registrar peso cargado</div>
-          <div class="weight-input-row">
-            <input class="weight-input" type="number" id="w-${ex.id}" placeholder="${last!==null?last:'0'}" min="0" step="0.5" value="${last!==null?last:''}">
-            <div class="weight-unit">kg</div>
-            <button class="save-btn" id="savebtn-${ex.id}" onclick="saveEx('${ex.id}')">Guardar</button>
+          <div class="weight-label">Registrar peso por serie (kg)</div>
+          <div class="series-weights-grid">${seriesInputsHtml}</div>
+          <div class="sw-actions">
+            <span class="sw-hint">Cargá el peso de cada serie y guardá</span>
+            <button class="save-btn" id="savebtn-${ex.id}" onclick="saveEx('${ex.id}', ${totalSeries})">Guardar series</button>
           </div>
           <div class="ex-done-row">
             ${isExDone(d.id, ex.id)
@@ -1114,19 +1143,25 @@ function renderDay() {
               : `<button class="ex-done-btn" onclick="doCompleteEx('${d.id}','${ex.id}')">◯ Marcar ejercicio como hecho</button>`
             }
           </div>
-          ${history.length>0?`<div class="history-list"><div class="weight-label" style="margin-top:12px">Historial</div><div id="hist-${ex.id}">
+          <div class="history-list" id="hist-wrap-${ex.id}" style="${history.length>0?'':'display:none'}"><div class="weight-label" style="margin-top:12px">Historial de evolución</div><div id="hist-${ex.id}">
             ${history.slice().reverse().slice(0,6).map((h,idx,arr)=>{
               const prev=arr[idx+1];
               let diff='';
-              if(prev){const d=parseFloat((h.kg-prev.kg).toFixed(1));diff=d>0?`<span class="history-diff diff-up">▲ +${d}</span>`:d<0?`<span class="history-diff diff-down">▼ ${d}</span>`:`<span class="history-diff diff-same">= igual</span>`;}
-              return `<div class="history-item"><span class="history-date">${formatDate(h.date)}</span><span><span class="history-val">${h.kg} kg</span>${diff}</span></div>`;
-            }).join('')}</div></div>`:''}
+              if(prev){const dv=parseFloat((h.kg-prev.kg).toFixed(1));diff=dv>0?`<span class="history-diff diff-up">▲ +${dv}</span>`:dv<0?`<span class="history-diff diff-down">▼ ${dv}</span>`:`<span class="history-diff diff-same">= igual</span>`;}
+              const tags = formatSeriesTagsHtml(h);
+              return `<div class="history-item" style="flex-direction:column;align-items:stretch;gap:4px">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span class="history-date">${formatDate(h.date)}</span>
+                  <span><span class="history-val">Máx: ${h.kg} kg</span>${diff}</span>
+                </div>
+                ${tags}
+              </div>`;
+            }).join('')}</div></div>
         </div>
       </div>`;
     });
   }
   document.getElementById('day-content').innerHTML = html;
-  renderRoutineWeightsSummary();
 }
 
 window.toggleEx = (id) => {
@@ -1134,14 +1169,32 @@ window.toggleEx = (id) => {
   document.getElementById('arrow-'+id).classList.toggle('open');
 };
 
-window.saveEx = (exId) => {
-  const kg = parseFloat(document.getElementById('w-'+exId).value);
-  if (isNaN(kg)||kg<0) return;
-  saveWeight(exId, kg);
+window.saveEx = (exId, totalSeries) => {
+  const count = totalSeries || 4;
+  const seriesArr = [];
+  let hasAny = false;
+  for (let s = 0; s < count; s++) {
+    const inp = document.getElementById(`w-${exId}-s${s}`);
+    if (!inp) { seriesArr.push(null); continue; }
+    const raw = inp.value.trim();
+    if (raw === '') {
+      seriesArr.push(null);
+    } else {
+      const val = parseFloat(raw);
+      if (!isNaN(val) && val >= 0) {
+        seriesArr.push(val);
+        hasAny = true;
+      } else {
+        seriesArr.push(null);
+      }
+    }
+  }
+  if (!hasAny) return;
+  saveSeriesWeights(exId, seriesArr);
   updateHeaderStats();
   // Update badge without closing the card
   const badge = document.querySelector('[data-badge="' + exId + '"]');
-  if (badge) badge.textContent = kg + ' kg';
+  if (badge) badge.textContent = formatSeriesBadge(exId, count);
   // Flash save button
   const btn = document.getElementById('savebtn-' + exId);
   if (btn) {
@@ -1152,6 +1205,8 @@ window.saveEx = (exId) => {
     setTimeout(() => { btn.textContent = orig; btn.style.background = ''; btn.style.color = ''; }, 1500);
   }
   // Refresh history list inside the card
+  const histWrap = document.getElementById('hist-wrap-' + exId);
+  if (histWrap) histWrap.style.display = 'block';
   const histEl = document.getElementById('hist-' + exId);
   if (histEl) {
     const history = getWeights(exId);
@@ -1164,7 +1219,12 @@ window.saveEx = (exId) => {
         else if (dv < 0) diff = '<span class="history-diff diff-down">▼ ' + dv + '</span>';
         else diff = '<span class="history-diff diff-same">= igual</span>';
       }
-      return '<div class="history-item"><span class="history-date">' + formatDate(h.date) + '</span><span><span class="history-val">' + h.kg + ' kg</span>' + diff + '</span></div>';
+      const tags = formatSeriesTagsHtml(h);
+      return '<div class="history-item" style="flex-direction:column;align-items:stretch;gap:4px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center">' +
+          '<span class="history-date">' + formatDate(h.date) + '</span>' +
+          '<span><span class="history-val">Máx: ' + h.kg + ' kg</span>' + diff + '</span>' +
+        '</div>' + tags + '</div>';
     }).join('');
   }
 };
@@ -1195,64 +1255,6 @@ window.doUncompleteEx = (dayId, exId) => {
   updateHeaderStats();
 };
 
-
-function renderRoutineWeightsSummary() {
-  const wrap = document.getElementById('routine-weights-summary');
-  if (!wrap) return;
-  const trainingDays = DAYS.map((d, idx) => ({ ...d, idx })).filter(d => Array.isArray(d.exercises) && d.exercises.length > 0);
-  if (!trainingDays.length) { wrap.innerHTML = ''; return; }
-
-  let blocks = '';
-  trainingDays.forEach((d, rIdx) => {
-    const items = d.exercises.map((ex, eIdx) => {
-      const last = getLastWeight(ex.id);
-      const valStr = last !== null ? last : '';
-      return `<div class="rw-ex-item">
-        <div class="rw-ex-label" title="${ex.name}"><span>Ej ${eIdx + 1}:</span>${ex.name}</div>
-        <div class="rw-kg-box">
-          <input class="rw-kg-input" type="number" id="rw-${ex.id}" min="0" step="0.5" placeholder="—" value="${valStr}"
-            onchange="saveQuickWeight('${ex.id}', this.value)"
-            onkeydown="if(event.key==='Enter'){saveQuickWeight('${ex.id}', this.value);this.blur();}">
-          <span class="rw-kg-unit">kg</span>
-        </div>
-      </div>`;
-    }).join('');
-
-    blocks += `<div class="rw-day-block">
-      <div class="rw-day-head">
-        <div class="rw-day-name">
-          <span style="width:9px;height:9px;border-radius:50%;background:${d.color};display:inline-block"></span>
-          <span>Rutina ${rIdx + 1} (${d.label}) — ${d.muscle}</span>
-        </div>
-        <button class="rw-jump-btn" onclick="switchDay(${d.idx});window.scrollTo({top:0,behavior:'smooth'})">Ver día</button>
-      </div>
-      <div class="rw-ex-grid">${items}</div>
-    </div>`;
-  });
-
-  wrap.innerHTML = `<div class="routine-weights-card">
-    <div class="rw-title">⚖️ Pesos por Rutina y Ejercicio</div>
-    <div class="rw-sub">Cargá o editá los kg de cada ejercicio en cualquier rutina (Rutina 1, Rutina 2, etc.) y se guardan automáticamente.</div>
-    ${blocks}
-  </div>`;
-}
-
-window.saveQuickWeight = (exId, rawVal) => {
-  if (rawVal === '' || rawVal === null || rawVal === undefined) return;
-  const kg = parseFloat(rawVal);
-  if (isNaN(kg) || kg < 0) return;
-  saveWeight(exId, kg);
-  updateHeaderStats();
-  const badge = document.querySelector('[data-badge="' + exId + '"]');
-  if (badge) badge.textContent = kg + ' kg';
-  const mainInput = document.getElementById('w-' + exId);
-  if (mainInput) mainInput.value = kg;
-  document.querySelectorAll('#rw-' + exId).forEach(inp => {
-    inp.value = kg;
-    inp.style.borderColor = '#4CAF50';
-    setTimeout(() => { inp.style.borderColor = ''; }, 900);
-  });
-};
 
 // ── HEADER STATS ─────────────────────────────────
 function updateHeaderStats() {
@@ -1423,7 +1425,8 @@ function renderHistorial(){
       <div class="history-list">${history.slice().reverse().map((h,idx,arr)=>{
         const prev=arr[idx+1];let diff='';
         if(prev){const dv=parseFloat((h.kg-prev.kg).toFixed(1));diff=dv>0?`<span class="history-diff diff-up">▲ +${dv}</span>`:dv<0?`<span class="history-diff diff-down">▼ ${dv}</span>`:`<span class="history-diff diff-same">= igual</span>`;}
-        return `<div class="history-item"><span class="history-date">${formatDate(h.date)}</span><span><span class="history-val">${h.kg} kg</span>${diff}</span></div>`;
+        const tags = formatSeriesTagsHtml(h);
+        return `<div class="history-item" style="flex-direction:column;align-items:stretch;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="history-date">${formatDate(h.date)}</span><span><span class="history-val">${h.kg} kg</span>${diff}</span></div>${tags}</div>`;
       }).join('')}</div></div>`;
   });
   if(!hasData)html=`<div class="rest-card"><div class="rest-icon">📋</div><div class="rest-title">Sin registros aún</div><div class="rest-text">Empezá a registrar los pesos en Rutina y acá vas a ver todo el historial.</div></div>`;
