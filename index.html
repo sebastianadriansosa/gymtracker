@@ -13,7 +13,7 @@
     --border: #222; --text: #f0ede8; --muted: #666; --muted2: #444;
     --accent: #e8ff47; --accent-dark: #b8cc20;
     --lunes: #FF6B35; --martes: #2EC4B6; --miercoles: #9B5DE5;
-    --jueves: #666; --viernes: #F72585; --sabado: #F4A261; --domingo: #4CAF50;
+    --jueves: #F72585; --viernes: #F72585; --sabado: #F4A261; --domingo: #4CAF50;
     --radius: 12px; --radius-sm: 8px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -119,7 +119,7 @@
   .day-tab[data-day="0"].active { background:#FF6B3522; color:var(--lunes); border-color:var(--lunes); }
   .day-tab[data-day="1"].active { background:#2EC4B622; color:var(--martes); border-color:var(--martes); }
   .day-tab[data-day="2"].active { background:#9B5DE522; color:var(--miercoles); border-color:var(--miercoles); }
-  .day-tab[data-day="3"].active { background:#66666622; color:#aaa; border-color:#666; }
+  .day-tab[data-day="3"].active { background:#F7258522; color:var(--jueves); border-color:var(--jueves); }
   .day-tab[data-day="4"].active { background:#F7258522; color:var(--viernes); border-color:var(--viernes); }
   .day-tab[data-day="5"].active { background:#F4A26122; color:var(--sabado); border-color:var(--sabado); }
   .day-tab[data-day="6"].active { background:#4CAF5022; color:var(--domingo); border-color:var(--domingo); }
@@ -502,7 +502,15 @@ const DAYS = [
       {id:'peso-muerto-gemelos',     name:'Peso muerto con mancuernas + Gemelos sentado en máquina',            series:'4', reps:'12/12',      rest:'60s', tip:'Superserie: 12 pesos muertos con espalda recta y sin descanso 12 elevaciones de gemelos sentado', group:'Piernas', ytQuery:'Peso muerto con mancuernas y gemelos sentado en maquina'},
       {id:'prensa-piernas',          name:'Prensa',                                                             series:'3', reps:'10',         rest:'60s', tip:'Pies ancho de hombros, bajá controlado sin despegar la zona lumbar y no bloquees rodillas arriba', group:'Piernas', ytQuery:'Prensa de piernas tecnica correcta'},
     ]},
-  { id:'jueves', label:'Jueves', short:'Jue', muscle:'Descanso', color:'#666', icon:'😴', focus:'Recuperación activa', rest:false, walk:false, isRest:true, exercises:[] },
+  { id:'jueves', label:'Jueves', short:'Jue', muscle:'Hombros + Cardio (Luciano Fitness)', color:'#F72585', icon:'🔥', focus:'Rutina Jueves 10/12 — Personal Trainer Luciano Fitness + 30 min Cardio', rest:false, walk:false, isRest:false,
+    exercises:[
+      {id:'elevaciones-barra-prono',     name:'Elevaciones con barra larga agarre prono',                                                  series:'4', reps:'15',    rest:'60s', tip:'Subí la barra controlada hasta la altura de los hombros sin balancear el torso', group:'Hombros', ytQuery:'Elevaciones frontales con barra agarre prono hombros'},
+      {id:'press-militar-sentado',       name:'Press militar sentado con mancuernas',                                                      series:'4', reps:'12',    rest:'60s', tip:'Espalda bien apoyada en el respaldo, empujá firme sin bloquear los codos arriba', group:'Hombros', ytQuery:'Press militar sentado con mancuernas'},
+      {id:'vuelos-laterales-parado',     name:'Vuelos laterales con mancuernas parado',                                                    series:'4', reps:'12',    rest:'60s', tip:'Codos ligeramente flexionados, elevá hasta la línea de los hombros controlando la bajada', group:'Hombros', ytQuery:'Vuelos laterales con mancuernas parado'},
+      {id:'vuelos-posteriores-sentado',  name:'Vuelos posteriores con mancuernas sentado',                                                 series:'4', reps:'12',    rest:'60s', tip:'Torso inclinado hacia adelante sobre las piernas, abrí llevando los codos hacia atrás', group:'Hombros', ytQuery:'Vuelos posteriores con mancuernas sentado'},
+      {id:'vuelos-lat-post-polea',       name:'Vuelos laterales sentado con mancuernas + Vuelos posteriores en polea con cables cruzados', series:'4', reps:'10/10', rest:'60s', tip:'Superserie: 10 vuelos laterales sentado y sin descanso 10 vuelos posteriores cruzando cables en polea alta', group:'Hombros', ytQuery:'Vuelos posteriores en polea alta cables cruzados'},
+      {id:'cardio-jueves-30',            name:'Cardio (Cinta / Bici / Elíptico)',                                                          series:'1', reps:'30 min',rest:'0s',  tip:'30 minutos continuos a ritmo moderado al finalizar la rutina de hombros', group:'Cardio', ytQuery:'Cardio moderado cinta gimnasio 30 minutos'},
+    ]},
   { id:'viernes', label:'Viernes', short:'Vie', muscle:'Hombros + Core', color:'#F72585', icon:'🔥', focus:'Deltoides completo + estabilidad', rest:false, walk:false,
     exercises:[
       {id:'press-militar', name:'Press militar con mancuernas',        series:'4',reps:'10–12',rest:'60s',tip:'No arquees la espalda baja',group:'Hombros'},
@@ -1305,16 +1313,15 @@ function updateHeaderStats() {
   for (let i = 0; i < 365; i++) {
     const ds = check.toISOString().slice(0,10);
     const dw = check.getDay(); // 0=Sun,1=Mon...4=Thu
-    const isThursday = dw === 4;
     const isTrained = doneDates.has(ds);
 
-    if (i === 0 && !isTrained && !isThursday) {
+    if (i === 0 && !isTrained) {
       // today not trained yet — skip without breaking
       check.setDate(check.getDate() - 1);
       continue;
     }
 
-    if (isTrained || isThursday) {
+    if (isTrained) {
       streak++;
       check.setDate(check.getDate() - 1);
     } else {
@@ -1374,7 +1381,7 @@ function renderAttendanceCalendar(){
   days.forEach(d=>{
     const ds=d.toISOString().slice(0,10);
     const done=checkins.some(c=>c.startsWith(ds));
-    const isRest=d.getDay()===4;
+    const isRest=false;
     let cls='cal-cell';if(done)cls+=' done';else if(isRest)cls+=' rest';if(ds===todayS)cls+=' today';
     html+=`<div class="${cls}">${d.getDate()}</div>`;
   });
