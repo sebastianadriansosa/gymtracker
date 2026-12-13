@@ -478,13 +478,13 @@ const db = getFirestore(app);
 
 // ── DATA ─────────────────────────────────────────
 const DAYS = [
-  { id:'lunes', label:'Lunes', short:'Lun', muscle:'Pecho (Luciano Fitness)', color:'#FF6B35', icon:'💪', focus:'Rutina Lunes 07/12 — Personal Trainer Luciano Fitness', rest:false, walk:false,
+  { id:'lunes', label:'Lunes', short:'Lun', muscle:'Pecho + Cardio (Luciano Fitness)', color:'#FF6B35', icon:'💪', focus:'Rutina Lunes 14/12 — Personal Trainer Luciano Fitness + 30 min Cardio', rest:false, walk:false,
     exercises:[
-      {id:'apertura-inclinado', name:'Apertura con mancuernas en banco inclinado', series:'4', reps:'15',    rest:'60s', tip:'Codos semiflexionados, abrí bien el pecho sin bajar de más', group:'Pecho', ytQuery:'Apertura con mancuernas en banco inclinado'},
-      {id:'press-plano',        name:'Pecho plano con mancuernas',                 series:'4', reps:'12',    rest:'60s', tip:'Controlá la bajada y empujá firme sin chocar las mancuernas arriba', group:'Pecho', ytQuery:'Press pecho plano con mancuernas'},
-      {id:'press-inclinado',    name:'Pecho inclinado con mancuernas',             series:'4', reps:'12',    rest:'60s', tip:'Banco a 30–45°, bajada controlada hacia la parte alta del pecho', group:'Pecho', ytQuery:'Press pecho inclinado con mancuernas'},
-      {id:'press-declinado',    name:'Pecho declinado con mancuernas',             series:'4', reps:'12',    rest:'60s', tip:'Mantené los hombros apoyados en el banco y controlá el recorrido', group:'Pecho', ytQuery:'Press pecho declinado con mancuernas'},
-      {id:'cruce-poleas-fondos',name:'Cruce en poleas desde abajo + Fondo en paralelas', series:'4', reps:'10/10', rest:'60s', tip:'Superserie: 10 cruces de abajo hacia arriba y sin descanso 10 fondos en paralelas', group:'Pecho', ytQuery:'Cruce en poleas desde abajo hacia arriba y fondos en paralelas'},
+      {id:'pecho-plano-barra-drop',       name:'Pecho plano con barra (6 pesadas + 6 medio + 6 livianas)',           series:'4', reps:'6P + 6M + 6L', rest:'60s', tip:'En cada serie: 6 reps pesadas, bajá carga y hacé 6 reps de peso medio, bajá carga y hacé 6 reps livianas sin parar', group:'Pecho', ytQuery:'Press banca plano con barra tecnica'},
+      {id:'pecho-inclinado-mancuernas-drop',name:'Pecho inclinado con mancuernas (6 pesadas + 6 medio + 6 livianas)', series:'4', reps:'6P + 6M + 6L', rest:'60s', tip:'Ídem ejercicio anterior: 6 reps pesadas, 6 reps con peso medio y 6 reps livianas en descenso continuo', group:'Pecho', ytQuery:'Press inclinado con mancuernas pecho'},
+      {id:'cruce-poleas-arriba-abajo',    name:'Cruce en poleas desde arriba hacia abajo',                            series:'3', reps:'15',           rest:'60s', tip:'Torso levemente inclinado adelante, llevá las manos hacia abajo y adentro apretando el pecho', group:'Pecho', ytQuery:'Cruce de poleas de arriba hacia abajo pecho'},
+      {id:'cruce-poleas-abajo-fondos',    name:'Cruce en poleas desde abajo hacia arriba + Fondo en paralelas',     series:'4', reps:'10/10',        rest:'60s', tip:'Superserie: 10 cruces de abajo hacia arriba y sin descanso 10 fondos en paralelas', group:'Pecho', ytQuery:'Cruce en poleas desde abajo hacia arriba y fondos en paralelas'},
+      {id:'cardio-lunes-30',              name:'Cardio',                                                            series:'1', reps:'30 min',       rest:'0s',  tip:'30 minutos de cardio a ritmo constante al finalizar la rutina de pecho', group:'Cardio', ytQuery:'Cardio 30 minutos cinta o eliptico'},
     ]},
   { id:'martes', label:'Martes', short:'Mar', muscle:'Espalda (Luciano Fitness)', color:'#2EC4B6', icon:'🏋️', focus:'Rutina Martes 08/12 — Personal Trainer Luciano Fitness', rest:false, walk:false,
     exercises:[
