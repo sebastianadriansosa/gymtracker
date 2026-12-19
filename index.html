@@ -515,16 +515,8 @@ const DAYS = [
       {id:'triceps-press-cerrado-plano-drop',  name:'[Tríceps] Press cerrado con barra libre en banco plano (6 pesadas + 6 medio + 6 livianas)',series:'5', reps:'6P + 6M + 6L', rest:'60s', tip:'Codos pegados al cuerpo y control en banco plano: 6 reps pesadas, 6 reps peso medio y 6 reps livianas sin pausa', group:'Tríceps', ytQuery:'Press cerrado con barra en banco plano triceps'},
       {id:'triceps-frances-polea-corta-drop',  name:'[Tríceps] Francés en polea con barra corta (6 pesadas + 6 medio + 6 livianas)',           series:'5', reps:'6P + 6M + 6L', rest:'60s', tip:'Ídem ejercicio anterior: 6 reps pesadas, 6 reps con peso medio y 6 reps livianas en descenso continuo con barra corta en polea', group:'Tríceps', ytQuery:'Extensiones triceps frances en polea barra corta'},
     ]},
-  { id:'sabado', label:'Sábado', short:'Sáb', muscle:'Full Body / Repaso', color:'#F4A261', icon:'⚡', focus:'Compuestos + rezagados (sin impacto)', rest:false, walk:false,
-    exercises:[
-      {id:'peso-muerto',      name:'Peso muerto rumano con mancuernas',series:'4',reps:'10–12',rest:'60s',tip:'Espalda recta, cadera hacia atrás',group:'Espalda'},
-      {id:'pullover',         name:'Pull-over en polea o mancuerna',   series:'3',reps:'12–15',rest:'45s',tip:'Conecta pecho y espalda',group:'Pecho'},
-      {id:'abductores',       name:'Abductores en máquina o polea',    series:'3',reps:'15',   rest:'45s',tip:'Espalda apoyada, apertura controlada',group:'Piernas'},
-      {id:'press-cerrado',    name:'Fondos o press cerrado tríceps',   series:'3',reps:'12',   rest:'45s',tip:'Agarre estrecho',group:'Tríceps'},
-      {id:'curl-concentrado', name:'Curl concentrado bíceps',          series:'3',reps:'12 c/brazo',rest:'45s',tip:'Máxima contracción arriba',group:'Bíceps'},
-      {id:'plancha-lateral',  name:'Plancha lateral',                  series:'3',reps:'20–30 seg c/lado',rest:'30s',tip:'Trabajá el oblicuo',group:'Core'},
-    ]},
-  { id:'domingo', label:'Domingo', short:'Dom', muscle:'Caminata', color:'#4CAF50', icon:'🚶', focus:'Cardio suave + recuperación', rest:false, walk:true, isRest:false, exercises:[] },
+  { id:'sabado', label:'Sábado', short:'Sáb', muscle:'Caminata de 10mil pasos o descanso', color:'#F4A261', icon:'🚶', focus:'Cardio suave + recuperación', rest:false, walk:true, isRest:false, exercises:[] },
+  { id:'domingo', label:'Domingo', short:'Dom', muscle:'Caminata de 10mil pasos o descanso', color:'#4CAF50', icon:'🚶', focus:'Cardio suave + recuperación', rest:false, walk:true, isRest:false, exercises:[] },
 ];
 
 // ── STATE ────────────────────────────────────────
@@ -1089,7 +1081,7 @@ function renderDay() {
   if (d.isRest) {
     html += `<div class="rest-card"><div class="rest-icon">😴</div><div class="rest-title">Día de Descanso Completo</div><div class="rest-text">El descanso es parte del entrenamiento. El músculo se regenera y crece.</div></div>`;
   } else if (d.walk) {
-    html += `<div class="rest-card"><div class="rest-icon">🚶</div><div class="rest-title">Caminata Activa</div><div class="rest-text">1 hora de caminata a ritmo moderado. FC entre 50–65% del máximo. Favorece la recuperación y acelera la quema de grasa.</div></div>`;
+    html += `<div class="rest-card"><div class="rest-icon">🚶</div><div class="rest-title">Caminata de 10mil pasos o descanso</div><div class="rest-text">Objetivo de 10.000 pasos a ritmo moderado o descanso activo para recuperación muscular.</div></div>`;
   } else {
     d.exercises.forEach((ex, i) => {
       const totalSeries = parseInt(ex.series) || 3;
